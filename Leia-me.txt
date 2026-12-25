@@ -1,0 +1,43 @@
+ClipVideo 2 | Windows 10 e 11 x64
+
+Extraia o ZIP inteiro para uma pasta e abra Iniciar.cmd.
+A primeira abertura requer internet. Se faltar o Python, o programa oferece
+a instalação via WinGet. Também é possível instalar Python 3.12 x64 com
+Tcl/Tk pelo python.org. O instalador prepara yt-dlp, Deno e FFmpeg
+(imageio-ffmpeg) em %LOCALAPPDATA%\ClipVideo. Reserve cerca de 500 MB
+para os componentes, além do espaço para vídeos e arquivos temporários.
+
+Se já usa o ClipVideo, feche a versão antiga e abra Iniciar.cmd da pasta
+nova. A versão 2 reaproveita os componentes e preferências anteriores.
+
+1. Mantenha o programa aberto, mesmo minimizado. Copie links do YouTube
+   ou Shorts com https://. Também pode copiar várias linhas de uma vez.
+2. Cada novo vídeo aparece uma vez na lista. A janela é restaurada e
+   fica sobre as demais por quatro segundos. Desmarque Sobrepor ao detectar
+   se preferir. Colar links funciona mesmo com a detecção automática desligada.
+3. Escolha a pasta e a qualidade. Clique em Baixar ao lado de cada vídeo,
+   na ordem desejada. O título aparece quando o download começa.
+   Baixar todos inclui os itens disponíveis na ordem da lista, depois dos
+   já agendados. Cada item mantém as opções do momento em que entrou na fila.
+4. Os vídeos são baixados um por vez. A posição aparece na linha de cada um.
+   Sair da fila mantém o link disponível. Cancelar interrompe o item atual
+   e libera o próximo. Uma falha também libera o próximo automaticamente.
+   O progresso pode reiniciar ao passar da faixa de vídeo para a de áudio.
+5. Abrir pasta mostra o destino. O × remove a linha sem apagar o vídeo.
+   A lista dura até o fechamento do programa. Só as preferências são salvas.
+
+A leitura da área de transferência ocorre localmente. A consulta ao YouTube
+só começa ao baixar. Links de vídeo com playlist baixam apenas o vídeo.
+O limite de resolução considera a altura ou, em vídeos verticais, a largura
+quando não houver uma faixa dentro do limite de altura. Sem formato compatível,
+aumente a qualidade ou escolha Melhor disponível. O formato depende da fonte.
+O programa não recodifica. Cancelar pode deixar arquivos parciais na pasta.
+
+Use apenas para vídeos próprios ou com permissão para download, respeitando
+os termos da plataforma. Conteúdos restritos ou que exijam login podem falhar.
+Se o YouTube mudar, feche o programa e execute Atualizar.cmd.
+Para diagnosticar falhas de abertura, na pasta extraída, no Prompt de Comando:
+"%LOCALAPPDATA%\ClipVideo\venv\Scripts\python.exe" ClipVideo.py
+
+Para remover o aplicativo, exclua a pasta extraída e %LOCALAPPDATA%\ClipVideo.
+Os vídeos ficam na pasta escolhida. O Python instalado separadamente permanece.
